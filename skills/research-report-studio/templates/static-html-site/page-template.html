@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{PAGE_DESCRIPTION}}">
+  <title>{{PAGE_TITLE}} · {{SITE_TITLE}}</title>
+  <link rel="stylesheet" href="{{ASSET_BASE}}report.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <button class="menu-trigger" type="button" data-menu-toggle aria-expanded="false" aria-label="打开章节导航">目录</button>
+      <a class="brand" href="{{HOME_URL}}">{{SITE_TITLE}}</a>
+      <nav class="top-nav" aria-label="全局导航">
+        <a href="{{HOME_URL}}">首页</a>
+        <a href="{{CONTENTS_URL}}" aria-current="page">章节目录</a>
+        <a href="{{UPSTREAM_URL}}">研究对象</a>
+        <a href="{{REPOSITORY_URL}}">文档仓库</a>
+        <a href="{{CHANGELOG_URL}}">更新记录</a>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open aria-label="搜索文档">搜索 <kbd>Ctrl K</kbd></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" aria-label="章节导航">
+      {{SIDEBAR_GROUPS_HTML}}
+    </nav>
+
+    <main class="article" id="main-content">
+      <p class="eyebrow">{{PART_LABEL}}</p>
+      <h1>{{PAGE_TITLE}}</h1>
+      <p class="page-meta">{{VERSION_AND_UPDATED_AT}}</p>
+      {{ARTICLE_HTML}}
+      <nav class="chapter-nav" aria-label="章节切换">
+        <a href="{{PREVIOUS_URL}}">← 上一章<br><strong>{{PREVIOUS_TITLE}}</strong></a>
+        <a href="{{NEXT_URL}}">下一章 →<br><strong>{{NEXT_TITLE}}</strong></a>
+      </nav>
+      <p><a href="{{CONTENTS_URL}}">返回完整目录 ↑</a></p>
+    </main>
+
+    <aside class="toc" aria-label="本章目录">
+      <div class="toc-title">本章目录</div>
+      {{PAGE_OUTLINE_HTML}}
+    </aside>
+  </div>
+
+  <footer class="site-footer">{{FOOTER_TEXT}}</footer>
+
+  <dialog class="search-dialog" aria-label="搜索文档">
+    <div class="search-box">
+      <input type="search" placeholder="搜索标题、摘要和正文…" aria-label="搜索标题、摘要和正文">
+    </div>
+    <div class="search-results" aria-live="polite"></div>
+  </dialog>
+  <script id="search-index" type="application/json">{{SEARCH_INDEX_JSON_ESCAPED}}</script>
+  <script src="{{ASSET_BASE}}report.js" defer></script>
+</body>
+</html>
