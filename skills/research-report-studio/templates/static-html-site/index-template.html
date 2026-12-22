@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{SITE_DESCRIPTION}}">
+  <title>{{SITE_TITLE}}</title>
+  <link rel="stylesheet" href="assets/report.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">{{SITE_TITLE}}</a>
+      <nav class="top-nav" aria-label="全局导航">
+        <a href="index.html" aria-current="page">首页</a>
+        <a href="{{CONTENTS_URL}}">章节目录</a>
+        <a href="{{UPSTREAM_URL}}">研究对象</a>
+        <a href="{{REPOSITORY_URL}}">文档仓库</a>
+        <a href="changelog/index.html">更新记录</a>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger" type="button" data-search-open>搜索 <kbd>Ctrl K</kbd></button>
+      </div>
+    </div>
+  </header>
+  <main class="layout">
+    <section class="article">
+      <p class="eyebrow">{{RESEARCH_SCOPE}}</p>
+      <h1>{{SITE_TITLE}}</h1>
+      <p>{{SITE_DESCRIPTION}}</p>
+      <p class="page-meta">研究版本：{{VERSION}} · 更新日期：{{UPDATED_AT}}</p>
+      <h2>核心结论</h2>
+      {{EXECUTIVE_SUMMARY_HTML}}
+      <h2>章节目录</h2>
+      {{CHAPTER_GROUPS_HTML}}
+      <p><a href="{{FIRST_CHAPTER_URL}}">开始阅读 →</a></p>
+    </section>
+  </main>
+  <footer class="site-footer">{{FOOTER_TEXT}}</footer>
+  <dialog class="search-dialog" aria-label="搜索文档">
+    <div class="search-box"><input type="search" placeholder="搜索标题、摘要和正文…" aria-label="搜索文档"></div>
+    <div class="search-results" aria-live="polite"></div>
+  </dialog>
+  <script id="search-index" type="application/json">{{SEARCH_INDEX_JSON_ESCAPED}}</script>
+  <script src="assets/report.js" defer></script>
+</body>
+</html>
