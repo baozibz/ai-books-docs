@@ -1,0 +1,21 @@
+{
+  "name": "research-report-studio",
+  "version": "1.0.0",
+  "description": "Evidence-driven Chinese technical research, source-code analysis, and publishable documentation.",
+  "entry": "SKILL.md",
+  "language": "zh-CN",
+  "capabilities": [
+    "technical-research",
+    "source-code-analysis",
+    "architecture-documentation",
+    "mermaid-diagrams",
+    "markdown",
+    "single-page-html",
+    "multi-page-docs"
+  ],
+  "excludes": [
+    "unsolicited-data-analysis",
+    "fabricated-source-citations",
+    "unverified-line-numbers"
+  ]
+}
